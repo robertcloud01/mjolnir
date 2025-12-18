@@ -1,0 +1,86 @@
+/* mjolnir.module.css */
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    z-index: 10;
+    pointer-events: none;
+    /* Allow clicks to pass through to canvas if needed */
+    overflow: hidden;
+}
+
+/* Wrapper for the Hammer */
+.wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    /* Re-enable interaction on the hammer */
+}
+
+/* The SVG Itself */
+.svg {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.8));
+    overflow: visible;
+}
+
+/* The Glowing Core (Backlight Aura) */
+.coreGlow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    height: 70%;
+    background: radial-gradient(circle, rgba(79, 195, 255, 0.4) 0%, rgba(79, 195, 255, 0) 70%);
+    opacity: 0.8;
+    filter: blur(40px);
+    z-index: 1;
+    border-radius: 50%;
+}
+
+/* Hammer Styling - targeting path ref in JS, but defaults here */
+.hammerBody {
+    fill: rgba(10, 15, 20, 0.9);
+    stroke: #c2f0ff;
+    stroke-width: 1.5;
+    /* We use the inline SVG filter, but we can augment here */
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    vector-effect: non-scaling-stroke;
+    transition: stroke 0.3s ease;
+}
+
+.energyLines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 20;
+}
+
+/* Canvas for Particles */
+.canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}

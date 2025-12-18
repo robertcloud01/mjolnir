@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Áudio - Mjolnir</title>
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            text-align: center;
+        }
+
+        button {
+            background: #4FC3FF;
+            color: #000;
+            border: none;
+            padding: 20px 40px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #6dd5ff;
+        }
+
+        #status {
+            margin-top: 30px;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .success {
+            color: #00ff00;
+        }
+
+        .error {
+            color: #ff0000;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔊 Teste de Áudio do Mjolnir</h1>
+
+    <h2>Caminho do arquivo:</h2>
+    <p id="filepath">./components/Mjolnir/hooks/queda.MP3</p>
+
+    <button onclick="testAudio()">🎵 Testar Som</button>
+    <button onclick="testAutoplay()">▶️ Autoplay (pode falhar)</button>
+
+    <div id="status">
+        <p>Clique em "Testar Som" para verificar se o áudio carrega.</p>
+    </div>
+
+    <script>
+        const audioPath = "./components/Mjolnir/hooks/queda.MP3";
+        let audio;
+
+        function log(message, isError = false) {
+            const status = document.getElementById('status');
+            const p = document.createElement('p');
+            p.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            p.className = isError ? 'error' : 'success';
+            status.appendChild(p);
+            console.log(message);
+        }
+
+        function testAudio() {
+            log("🔍 Iniciando teste de áudio...");
+
+            try {
+                audio = new Audio(audioPath);
+                log(`✅ Objeto Audio criado: ${audioPath}`);
+
+                audio.volume = 1.0;
+                log(`🔊 Volume definido: ${audio.volume}`);
+
+                audio.addEventListener('loadeddata', () => {
+                    log(`✅ Áudio carregado com sucesso! Duração: ${audio.duration.toFixed(2)}s`);
+                });
+
+                audio.addEventListener('error', (e) => {
+                    log(`❌ ERRO ao carregar: ${e.type} - ${audio.error?.message || 'Unknown'}`, true);
+                });
+
+                audio.play()
+                    .then(() => {
+                        log("✅ SOM TOCANDO! 🎵");
+                    })
+                    .catch((err) => {
+                        log(`❌ Play bloqueado: ${err.name} - ${err.message}`, true);
+                        log("💡 Isso é esperado. Browsers bloqueiam autoplay.", false);
+                    });
+
+            } catch (error) {
+                log(`❌ ERRO: ${error.message}`, true);
+            }
+        }
+
+        function testAutoplay() {
+            log("⚠️ Testando autoplay (geralmente bloqueado)...");
+
+            const autoAudio = new Audio(audioPath);
+            autoAudio.volume = 1.0;
+            autoAudio.play()
+                .then(() => log("✅ Autoplay funcionou! (raro)"))
+                .catch((err) => log(`❌ Autoplay bloqueado: ${err.name}`, true));
+        }
+
+        // Log inicial
+        log("🚀 Página carregada. Pronto para testar!");
+    </script>
+</body>
+
+</html>
